@@ -11,12 +11,11 @@ loaf bigger than itself — one enormous bulging dome, one comically
 squashed drooping side, golden scored crust, steam curls — in a warm
 bakery kitchen with golden window light.
 
-`main.py` (Python 3 standard library only, no network) embeds the artwork
-as base64 JPEG bytes (1024x1024, quality 90, ~349 KB), validates the JPEG
-magic bytes and the dimensions parsed from its frame header, checks the
-1 MiB size limit, then writes the bytes deterministically to `entry.png`
-inside `$MAKEFUN_OUTPUT_DIR` when set, otherwise `/output/entry.png`, and
-prints a summary with the SHA-256 of the written file.
+`main.py` (Python 3 standard library only, no network) draws the whole
+scene procedurally — supersampled span-fill rasterizer, gradients, alpha
+shading, its own PNG encoder — and writes a deterministic 1024x1024
+`entry.png` (~317 KB) inside `$MAKEFUN_OUTPUT_DIR` when set, otherwise
+`/output/entry.png`.
 
 ## Run it
 
